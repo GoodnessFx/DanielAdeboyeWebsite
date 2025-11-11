@@ -1,8 +1,17 @@
 import { motion } from "motion/react";
 import { useInView } from "motion/react";
 import { useRef } from "react";
-import { Github, Linkedin, Globe, BookOpen, FileText, Mail } from "lucide-react";
-import { FaXTwitter } from "react-icons/fa6";
+import { Github, Linkedin, Globe, Newspaper, FileText, Mail } from "lucide-react";
+
+// Stylized X logo (filled diagonals) approximating the modern X brand
+function XLogo(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M4 3h3l13 17h-3L4 3z" />
+      <path d="M17 3h3L6 21H3l14-18z" />
+    </svg>
+  );
+}
 
 export function Contact() {
   const ref = useRef(null);
@@ -24,14 +33,14 @@ export function Contact() {
       color: "from-blue-500 to-cyan-500"
     },
     { 
-      icon: FaXTwitter, 
-      name: "X (Twitter)", 
+      icon: XLogo, 
+      name: "X", 
       handle: "@AdeboyeDN",
       url: "https://twitter.com/AdeboyeDN",
       color: "from-sky-500 to-blue-500"
     },
     { 
-      icon: BookOpen, 
+      icon: Newspaper, 
       name: "Hashnode", 
       handle: "adeboyedn.hashnode.dev",
       url: "https://adeboyedn.hashnode.dev",
@@ -93,7 +102,7 @@ export function Contact() {
                 className="group p-8 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 hover:border-emerald-500/30 transition-all duration-300"
               >
                 <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${link.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                  <Icon className="w-6 h-6" />
+                  <Icon className={`w-6 h-6 ${link.name === 'X' ? 'text-white' : ''}`} />
                 </div>
                 <h3 className="text-xl mb-2 group-hover:text-emerald-400 transition-colors">{link.name}</h3>
                 <p className="text-gray-400 text-sm">{link.handle}</p>
@@ -130,44 +139,12 @@ export function Contact() {
           </div>
         </motion.div>
 
-        {/* CTA card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="p-16 bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-3xl text-center"
-        >
-          <Mail className="w-16 h-16 mx-auto mb-6 text-emerald-400" />
-          <h3 className="text-3xl md:text-4xl mb-6">
-            Ready to collaborate?
-          </h3>
-          <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
-            Whether you need help with developer experience, technical content strategy, or want to discuss speaking opportunities — let's connect.
+        {/* Single sentence above footer per request */}
+        <div className="mt-12 text-center">
+          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+            Whether you need help with developer experience, technical content strategy, or want to discuss speaking opportunities - let's connect.
           </p>
-          <div className="text-gray-400 mb-8">
-            Reach out through any of the platforms above
-          </div>
-          <div className="flex flex-wrap justify-center gap-5">
-            <a
-              href="https://linkedin.com/in/daniel-adeboye"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-pill bg-gradient-to-r from-emerald-500 to-teal-500 text-white hover:from-emerald-600 hover:to-teal-600 transition-all duration-300 shadow-lg shadow-emerald-500/25 ring-1 ring-emerald-300/30"
-            >
-              <Linkedin className="w-5 h-5" />
-              Connect on LinkedIn
-            </a>
-            <a
-              href="https://twitter.com/AdeboyeDN"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-pill bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300"
-            >
-              <FaXTwitter className="w-5 h-5" />
-              Follow on X
-            </a>
-          </div>
-        </motion.div>
+        </div>
 
         {/* Footer */}
         <motion.div

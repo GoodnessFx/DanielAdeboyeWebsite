@@ -1,6 +1,14 @@
 import { motion } from "motion/react";
 import { ArrowRight, MapPin, Github, Linkedin } from "lucide-react";
-import { FaXTwitter } from "react-icons/fa6";
+
+function XLogo(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M4 3h3l13 17h-3L4 3z" />
+      <path d="M17 3h3L6 21H3l14-18z" />
+    </svg>
+  );
+}
 
 export function Hero() {
   return (
@@ -107,7 +115,7 @@ export function Hero() {
                 className="p-3 hover:bg-white/10 rounded-full transition-colors duration-300"
                 aria-label="Follow me on X"
               >
-                <FaXTwitter className="w-5 h-5 text-gray-400" aria-hidden="true" />
+                <XLogo className="w-5 h-5 text-gray-400" aria-hidden="true" />
               </a>
             </div>
           </motion.div>
@@ -132,6 +140,19 @@ export function Hero() {
               >
                 <div className="text-sm text-gray-400 mb-2">Self-taught developer</div>
                 <div className="text-lg">Started coding at 17 in a Lagos cybercafé</div>
+              </motion.div>
+
+              {/* New floating image card with 3-sided vignette (top, left, right) */}
+              <motion.div
+                animate={{ y: [0, -12, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+                className="absolute top-8 left-8 w-56 h-72 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border border-emerald-500/20 rounded-2xl overflow-hidden backdrop-blur-sm z-10 shadow-[0_12px_48px_rgba(16,185,129,0.15)] vignette-edges-3"
+              >
+                <img
+                  src="/images/Daniel.jpeg"
+                  alt="Daniel"
+                  className="w-full h-full object-cover"
+                />
               </motion.div>
 
               <motion.div

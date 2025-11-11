@@ -3064,6 +3064,14 @@ html {
       radial-gradient(160px 160px at 0% 100%, rgba(0,0,0,0.35), transparent 70%),
       radial-gradient(160px 160px at 100% 100%, rgba(0,0,0,0.35), transparent 70%);
   }
+
+  /* Edge vignette on top, left, and right sides (no bottom) */
+  .vignette-edges-3 {
+    box-shadow:
+      inset 0 60px 120px rgba(0, 0, 0, 0.40),   /* top */
+      inset 60px 0 120px rgba(0, 0, 0, 0.35),   /* left */
+      inset -60px 0 120px rgba(0, 0, 0, 0.35);  /* right */
+  }
 }
 
 ::selection {

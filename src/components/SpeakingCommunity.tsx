@@ -145,25 +145,7 @@ export function SpeakingCommunity() {
           </div>
         </motion.div>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 1 }}
-          className="mt-16 text-center p-12 bg-gradient-to-br from-emerald-500/5 to-cyan-500/5 border border-emerald-500/20 rounded-3xl"
-        >
-          <h3 className="text-3xl mb-4">Interested in speaking opportunities?</h3>
-          <p className="text-gray-400 mb-8 max-w-2xl mx-auto">
-            Available for conferences, workshops, podcasts, and community events. Let's make developer experience better together.
-          </p>
-          <a
-            href="#contact"
-            className="btn btn-pill bg-gradient-to-r from-emerald-500 to-teal-500 text-white hover:from-emerald-600 hover:to-teal-600 transition-all duration-300 shadow-lg shadow-emerald-500/25 ring-1 ring-emerald-300/30"
-          >
-            Get in Touch
-            <ExternalLink className="w-5 h-5" />
-          </a>
-        </motion.div>
+        {/* CTA removed per request */}
       </div>
     </section>
   );
